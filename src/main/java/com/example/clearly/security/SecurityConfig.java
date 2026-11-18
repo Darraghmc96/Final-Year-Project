@@ -19,22 +19,7 @@ import com.example.clearly.service.UserService;
 @EnableWebSecurity
 public class SecurityConfig {
 
-	/**
-	@Autowired
-	private final UserService userService;
 	
-	@Bean public UserDetailsService userDetaisService() {
-		return userService;
-	}
-	
-	@Bean
-	public AuthenticationProvider authenticationProvider() {
-		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-		provider.setUserDetailsService(userService);
-		return provider;
-	}
-	
-	**/
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity

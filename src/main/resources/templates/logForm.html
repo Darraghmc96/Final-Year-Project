@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daily log</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Daily log</h1>
+
+    <form th:action="@{/log/save}" th:object="${form}" method="post">
+
+        <label for="logDate">Date</label>
+        <input type="date" th:field="*{logDate}" th:max="${today}">
+        <p class="error" th:if="${#fields.hasErrors('logDate')}" th:errors="*{logDate}"></p>
+
+        <label for="itchScore">Itch: <span id="itchValue" th:text="*{itchScore}">0</span> / 10</label>
+        <input type="range" min="0" max="10" th:field="*{itchScore}"
+               oninput="document.getElementById('itchValue').textContent = this.value">
+        <p class="error" th:if="${#fields.hasErrors('itchScore')}" th:errors="*{itchScore}"></p>
+
+        <label for="severityScore">Severity: <span id="severityValue" th:text="*{severityScore}">0</span> / 10</label>
+        <input type="range" min="0" max="10" th:field="*{severityScore}"
+               oninput="document.getElementById('severityValue').textContent = this.value">
+        <p class="error" th:if="${#fields.hasErrors('severityScore')}" th:errors="*{severityScore}"></p>
+
+        <button type="submit">Save log</button>
+    </form>
+
+    <a th:href="@{/home}">Back to home</a>
+</body>
+</html>
