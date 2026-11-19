@@ -4,7 +4,7 @@
     <title>Daily log</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
+<body classs ="log-page">
     <h1>Daily log</h1>
 
     <form th:action="@{/log/save}" th:object="${form}" method="post">
@@ -23,7 +23,43 @@
                oninput="document.getElementById('severityValue').textContent = this.value">
         <p class="error" th:if="${#fields.hasErrors('severityScore')}" th:errors="*{severityScore}"></p>
 
-        <button type="submit">Save log</button>
+		
+		
+		<fieldset>
+		<legend>Affected Areas </legend>
+		<label th:each = "area : ${areas}" class ="checkbox">
+		<input type="checkbox" th:field="*{affectedAreas}" th:value="${area}">
+		<span th:text="${area}">Area</span>
+		</label>
+			
+		</fieldset>
+		
+		<label for="sleepHours">Sleep (hours)</label>
+		<input type="number" th:field="*{sleepHours}" min="0" max="24" step="0.5">
+		<p class="error" th:if="${#fields.hasErrors('sleepHours')}" th:errors="*{sleepHours}"></p>
+
+		<label for="stressLevel">Stress</label>
+		<select th:field="*{stressLevel}">
+		    <option value="1">1 – Very low</option>
+		    <option value="2">2 – Low</option>
+		    <option value="3">3 – Medium</option>
+		    <option value="4">4 – High</option>
+		    <option value="5">5 – Very high</option>
+		</select>
+
+		<label for="diet">What did you eat and drink?</label>
+		<textarea th:field="*{diet}" rows="2" placeholder="e.g. eggs, sugar, pasta"></textarea>
+
+		<label for="productsUsed">Products used on your skin</label>
+		<textarea th:field="*{productsUsed}" rows="2" placeholder="e.g. steroid cream, new shower gel"></textarea>
+
+		<label for="notes">Notes</label>
+		<textarea th:field="*{notes}" rows="3"></textarea>
+		
+		
+				<button type="submit">Save log</button>
+		
+		
     </form>
 
     <a th:href="@{/home}">Back to home</a>

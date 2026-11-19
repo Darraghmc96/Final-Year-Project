@@ -1,6 +1,8 @@
 package com.example.clearly.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import org.springframework.stereotype.Service;
 
@@ -37,6 +39,18 @@ public class DailyLogService {
 		dailyLogRepository.findByUserAndLogDate(user,date).ifPresent(log -> {
             form.setItchScore(log.getItchScore());
             form.setSeverityScore(log.getSeverityScore());
+            //splits the text at each comma 
+            if (log.getAffectedAreas() != null) {
+                form.setAffectedAreas(new ArrayList<>(Arrays.asList(log.getAffectedAreas().split(","))));
+            }
+            form.setSleepHours(log.getSleepHours());
+            form.setStressLevel(log.getStressLevel());
+            form.setDiet(log.getDiet());
+            form.setProductsUsed(log.getProductsUsed());
+            form.setNotes(log.getNotes());
+            
+            
+            
         });
         return form;
 	}
@@ -51,6 +65,12 @@ public class DailyLogService {
         log.setLogDate(form.getLogDate());
         log.setItchScore(form.getItchScore());
         log.setSeverityScore(form.getSeverityScore());
+        log.setAffectedAreas(String.join(",", form.getAffectedAreas()));
+        log.setSleepHours(form.getSleepHours());
+        log.setStressLevel(form.getStressLevel());
+        log.setDiet(form.getDiet());
+        log.setProductsUsed(form.getProductsUsed());
+        log.setNotes(form.getNotes());
 
         return dailyLogRepository.save(log);
 	}

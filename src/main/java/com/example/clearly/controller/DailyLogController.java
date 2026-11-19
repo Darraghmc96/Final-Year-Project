@@ -32,6 +32,7 @@ public class DailyLogController {
 		User user = dailyLogService.getUser(principal.getName());
 		 model.addAttribute("form", dailyLogService.getFormFor(user, LocalDate.now()));
 	        model.addAttribute("today", LocalDate.now());
+	        model.addAttribute("areas" , DailyLogForm.Areas);
 	        return "logForm";
 		
 		

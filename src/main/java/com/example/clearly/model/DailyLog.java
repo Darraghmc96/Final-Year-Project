@@ -32,6 +32,24 @@ public class DailyLog {
 
 	    @Column(nullable = false)
 	    private int severityScore;
+	    
+	    @Column(length = 255)
+	    private String affectedAreas;
+	    
+	    private Double sleepHours;
+	    
+	    private int stressLevel;
+	    
+	    @Column(length = 500)
+	    private String diet;
+	    
+	    @Column(length = 500)
+	    private String productsUsed;
+	    
+	    @Column(length = 1000)
+	    private String notes;
+	    
+
 
 	    public DailyLog() {
 	    }
@@ -49,6 +67,54 @@ public class DailyLog {
 
 	    public int getSeverityScore() { return severityScore; }
 	    public void setSeverityScore(int severityScore) { this.severityScore = severityScore; }
+	    
+	    public String getAffectedAreas() {
+	 			return affectedAreas;
+	 		}
+
+	 		public void setAffectedAreas(String affectedAreas) {
+	 			this.affectedAreas = affectedAreas;
+	 		}
+
+	 		public Double getSleepHours() {
+	 			return sleepHours;
+	 		}
+
+	 		public void setSleepHours(Double sleepHours) {
+	 			this.sleepHours = sleepHours;
+	 		}
+
+	 		public int getStressLevel() {
+	 			return stressLevel;
+	 		}
+
+	 		public void setStressLevel(int stressLevel) {
+	 			this.stressLevel = stressLevel;
+	 		}
+
+	 		public String getDiet() {
+	 			return diet;
+	 		}
+
+	 		public void setDiet(String diet) {
+	 			this.diet = diet;
+	 		}
+
+	 		public String getProductsUsed() {
+	 			return productsUsed;
+	 		}
+
+	 		public void setProductsUsed(String productsUsed) {
+	 			this.productsUsed = productsUsed;
+	 		}
+
+	 		public String getNotes() {
+	 			return notes;
+	 		}
+
+	 		public void setNotes(String notes) {
+	 			this.notes = notes;
+	 		}
 	}
 
 
