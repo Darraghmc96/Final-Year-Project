@@ -1,7 +1,10 @@
 package com.example.clearly.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -10,6 +13,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -49,6 +53,9 @@ public class DailyLog {
 	    @Column(length = 1000)
 	    private String notes;
 	    
+	    
+	    @OneToMany(mappedBy = "dailyLog", cascade = CascadeType.ALL, orphanRemoval = true)
+	    private List<Photo> photos = new ArrayList<>();
 
 
 	    public DailyLog() {
@@ -114,6 +121,17 @@ public class DailyLog {
 
 	 		public void setNotes(String notes) {
 	 			this.notes = notes;
+	 		}
+	 		
+	 		public List<Photo> getPhotos()
+	 		{
+	 			return photos;
+	 		}
+	 		
+	 		public void addPhoto(Photo photo)
+	 		{
+	 			photo.setDailyLog(this);
+	 			photos.add(photo);
 	 		}
 	}
 

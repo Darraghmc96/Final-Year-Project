@@ -4,7 +4,7 @@
     <title>Daily log</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body classs ="log-page">
+<body class ="log-page">
     <h1>Daily log</h1>
 
     <form th:action="@{/log/save}" th:object="${form}" method="post">
@@ -62,6 +62,6 @@
 		
     </form>
 
-    <a th:href="@{/home}">Back to home</a>
+    <a th:href="@{/index}">Back to home</a>
 </body>
 </html>
